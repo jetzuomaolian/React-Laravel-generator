@@ -103,7 +103,8 @@ export function generate(){
         // 删除按钮
         const deleteBtn = document.createElement('button');
         deleteBtn.type = 'button';
-        deleteBtn.textContent = '删除';
+        deleteBtn.className = 'btn btn-warning btn-sm';
+        deleteBtn.textContent = 'Delete';
 
         deleteBtn.addEventListener('click', function () {
             group.remove();
