@@ -146,5 +146,11 @@ export function generate(){
     // 页面加载时，自动创建两组
     createGroup('is_active', 'boolean', 'true');
     createGroup('sort_order', 'string', '0');
-
+    createGroup('title_cn', 'string', '0');
+    createGroup('title_en', 'string', '0');
+    createGroup('desc_cn', 'string', '0');
+    createGroup('desc_en', 'string', '0');
+    createGroup('content_cn', 'string', '0');
+    createGroup('content_en', 'string', '0');
+    createGroup('image', 'string', '0');
 }
