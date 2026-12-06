@@ -2,30 +2,26 @@ export function generate(){
     const container = document.getElementById('container');
     const addBtn = document.getElementById('addBtn');
 
-    addBtn.addEventListener('click', function () {
-
+    function createGroup(name = '', type = '', defaultValue = '') {
         // 创建一组
         const group = document.createElement('div');
         // 设置允许拖动
         group.draggable = true;
         group.className = 'form-group';
 
-        // 开始拖动
+        // 拖拽事件
         group.addEventListener('dragstart', function (e) {
             e.dataTransfer.effectAllowed = 'move';
             group.classList.add('dragging');
         });
 
-// 拖动结束
         group.addEventListener('dragend', function () {
             group.classList.remove('dragging');
         });
 
-// 拖动经过其他组
         group.addEventListener('dragover', function (e) {
             e.preventDefault();
 
-            const container = group.parentElement;
             const dragging = container.querySelector('.dragging');
 
             if (!dragging || dragging === group) return;
@@ -40,74 +36,66 @@ export function generate(){
             }
         });
 
-        // 创建名称输入框
+
+        // 名称输入框
         const nameInput = document.createElement('input');
         nameInput.type = 'text';
         nameInput.placeholder = 'Column name';
+        nameInput.value = name;
 
-
-        // 创建类型下拉框
+        // 类型下拉框
         const typeSelect = document.createElement('select');
 
         typeSelect.innerHTML = `
-                <option value="">Select a type</option>
-                <option value="string">string</option>
-                <option value="text">text</option>
-                <option value="integer">integer</option>
-                <option value="boolean">boolean</option>
-                <option value="foreignId">foreignId</option>
+            <option value="">Select a type</option>
+            <option value="string">string</option>
+            <option value="text">text</option>
+            <option value="integer">integer</option>
+            <option value="boolean">boolean</option>
+            <option value="foreignId">foreignId</option>
+        `;
 
-            `;
-
-        // 动态内容区域
+        // 默认值区域
         const valueContainer = document.createElement('span');
 
-        // 类型改变
         typeSelect.addEventListener('change', function () {
-
-            // 先清空原来的内容
             valueContainer.innerHTML = '';
 
-            if (
-                this.value === 'string' ||
-                this.value === 'text' ||
-                this.value === 'foreignId' ||
-                this.value === 'integer'
-            ) {
+            if (['string', 'text', 'foreignId', 'integer'].includes(this.value)) {
 
-                // 创建输入框
                 const valueInput = document.createElement('input');
-                valueInput.className='form-control';
-
+                valueInput.className = 'form-control';
                 valueInput.type = 'text';
                 valueInput.placeholder = 'Enter the default value.';
+                valueInput.value = defaultValue;
 
                 valueContainer.appendChild(valueInput);
 
             } else if (this.value === 'boolean') {
 
-                // 创建 true / false 下拉框
                 const booleanSelect = document.createElement('select');
 
                 booleanSelect.innerHTML = `
-                        <option value="true">true</option>
-                        <option value="false">false</option>
-                    `;
+                    <option value="true">true</option>
+                    <option value="false">false</option>
+                `;
+
+                booleanSelect.value = defaultValue || 'true';
 
                 valueContainer.appendChild(booleanSelect);
             }
         });
-        // checkbox 1
-        const checkbox1 = document.createElement('input');
 
+        // 设置默认类型并触发 change
+        typeSelect.value = type;
+
+        // checkbox
+        const checkbox1 = document.createElement('input');
         checkbox1.type = 'checkbox';
         checkbox1.name = 'option1[]';
         checkbox1.value = '1';
 
-
-        // checkbox 2
         const checkbox2 = document.createElement('input');
-
         checkbox2.type = 'checkbox';
         checkbox2.name = 'option2[]';
         checkbox2.value = '1';
@@ -121,8 +109,7 @@ export function generate(){
             group.remove();
         });
 
-
-        // 添加到这一组
+        // 添加元素
         group.appendChild(nameInput);
         group.appendChild(typeSelect);
         group.appendChild(valueContainer);
@@ -133,15 +120,30 @@ export function generate(){
         group.appendChild(checkbox2);
         group.appendChild(document.createTextNode('unique'));
 
-        // 添加删除按钮
         group.appendChild(deleteBtn);
 
+        // 触发 change，生成默认值控件
+        typeSelect.dispatchEvent(new Event('change'));
+
         // 添加到页面
-        container.appendChild(group);
+        //container.appendChild(group);
+        const children = container.children;
+        const index = Math.max(0, children.length - 2);
 
-    })
+        container.insertBefore(group, children[index] || null);
 
 
 
+    }
+
+    // 点击按钮，创建空白组
+    addBtn.addEventListener('click', function () {
+        //createGroup();
+        createGroup('', 'string', '');
+    });
+
+    // 页面加载时，自动创建两组
+    createGroup('is_active', 'boolean', 'true');
+    createGroup('sort_order', 'string', '0');
 
 }
