@@ -148,6 +148,15 @@ body{
             mask-size: contain;
             cursor:pointer;
         }
+    .form-group {
+        padding: 12px;
+        margin-bottom: 10px;
+        border: 1px solid #ddd;
+    }
+
+    .form-group.dragging {
+        opacity: 0.4;
+    }
 		
     </style>
 </head>
@@ -268,7 +277,7 @@ body{
                 {<br>
                 <div id="laravel-controller-index1">
                     return #ModelName#::where('is_active', true)<br>
-                    ->orderBy('sort')<br>
+                    ->orderBy('sort_order')<br>
                     ->get();
 
                 </div>
@@ -281,7 +290,7 @@ body{
                 <div id="laravel-controller-index2">
                     return #ModelName#::query()<br>
                         ->where('is_active', true)<br>
-                        ->orderBy('sort')<br>
+                        ->orderBy('sort_order')<br>
                         ->get()<br>
                         ->map(function ($item) {<br>
                             return [<br>

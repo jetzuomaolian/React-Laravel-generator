@@ -6,6 +6,39 @@ export function generate(){
 
         // 创建一组
         const group = document.createElement('div');
+        // 设置允许拖动
+        group.draggable = true;
+        group.className = 'form-group';
+
+        // 开始拖动
+        group.addEventListener('dragstart', function (e) {
+            e.dataTransfer.effectAllowed = 'move';
+            group.classList.add('dragging');
+        });
+
+// 拖动结束
+        group.addEventListener('dragend', function () {
+            group.classList.remove('dragging');
+        });
+
+// 拖动经过其他组
+        group.addEventListener('dragover', function (e) {
+            e.preventDefault();
+
+            const container = group.parentElement;
+            const dragging = container.querySelector('.dragging');
+
+            if (!dragging || dragging === group) return;
+
+            const rect = group.getBoundingClientRect();
+            const offset = e.clientY - rect.top;
+
+            if (offset > rect.height / 2) {
+                group.after(dragging);
+            } else {
+                group.before(dragging);
+            }
+        });
 
         // 创建名称输入框
         const nameInput = document.createElement('input');
@@ -79,6 +112,15 @@ export function generate(){
         checkbox2.name = 'option2[]';
         checkbox2.value = '1';
 
+        // 删除按钮
+        const deleteBtn = document.createElement('button');
+        deleteBtn.type = 'button';
+        deleteBtn.textContent = '删除';
+
+        deleteBtn.addEventListener('click', function () {
+            group.remove();
+        });
+
 
         // 添加到这一组
         group.appendChild(nameInput);
@@ -91,9 +133,15 @@ export function generate(){
         group.appendChild(checkbox2);
         group.appendChild(document.createTextNode('unique'));
 
+        // 添加删除按钮
+        group.appendChild(deleteBtn);
+
         // 添加到页面
         container.appendChild(group);
 
     })
+
+
+
 
 }
