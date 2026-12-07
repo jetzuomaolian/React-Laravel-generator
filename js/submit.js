@@ -1,8 +1,23 @@
+import { showToast } from './toast.js';
 export function submit(){
 
 
     const subBtn=document.querySelector('#submit');
     subBtn.addEventListener('click', e => {
+
+        const m1 = document.querySelector('[name="m1"]').value;
+        const m2 = document.querySelector('[name="m2"]').value;
+
+        if(!m1||!m2)
+        {
+            //alert('Model Name is empty!');
+            showToast('错误', '模型名称Model不能为空');
+            /*const toastLiveExample = document.getElementById('liveToast')
+            const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toastLiveExample)
+            toastBootstrap.show()
+            return;*/
+        }
+
 
         let migrateString='';
         let fillableString='protected $fillable = [\n';
@@ -10,8 +25,14 @@ export function submit(){
         let controllerString="'id' => $item->id,\n";
 
 
+
         const groups = document.querySelectorAll('#container > div');
         //alert(groups.length);
+        const names = new Set();
+        let hasDuplicate = false;
+
+
+
         groups.forEach(function(group) {
 
             const inputs = group.querySelectorAll('input');
@@ -22,8 +43,16 @@ export function submit(){
                 'input[type="checkbox"]'
             );
 
-            const input1=inputs[0].value;
-            const input2=inputs[1].value;
+            const input1=inputs[0].value.trim();
+            if (names.has(input1)) {
+                showToast('错误', '字段名称不能重复！');
+                return;
+            }
+
+            names.add(input1);
+            
+
+            const input2=inputs[1].value.trim();
 
             const  selectType=selects[0].value;
             //console.log(selectType);
@@ -114,8 +143,7 @@ export function submit(){
         document.querySelector('.controllerDiv').innerHTML = controllerString;
 
 
-        const m1 = document.querySelector('[name="m1"]').value;
-        const m2 = document.querySelector('[name="m2"]').value;
+
 
         const ModelName=m1;
         const ModelNames=m2;

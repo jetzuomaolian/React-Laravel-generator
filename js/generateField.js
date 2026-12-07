@@ -64,7 +64,7 @@ export function generate(){
             if (['string', 'text', 'foreignId', 'integer'].includes(this.value)) {
 
                 const valueInput = document.createElement('input');
-                valueInput.className = 'form-control';
+                valueInput.className = 'form-control form-control-sm';
                 valueInput.type = 'text';
                 valueInput.placeholder = 'Enter the default value.';
                 valueInput.value = defaultValue;
@@ -146,11 +146,12 @@ export function generate(){
     // 页面加载时，自动创建两组
     createGroup('is_active', 'boolean', 'true');
     createGroup('sort_order', 'string', '0');
-    createGroup('title_cn', 'string', '0');
-    createGroup('title_en', 'string', '0');
-    createGroup('desc_cn', 'string', '0');
-    createGroup('desc_en', 'string', '0');
-    createGroup('content_cn', 'string', '0');
-    createGroup('content_en', 'string', '0');
-    createGroup('image', 'string', '0');
+    createGroup('icon', 'string', '');
+    createGroup('title_cn', 'string', '');
+    createGroup('title_en', 'string', '');
+    createGroup('desc_cn', 'string', '');
+    createGroup('desc_en', 'string', '');
+    createGroup('content_cn', 'string', '');
+    createGroup('content_en', 'string', '');
+    createGroup('image', 'string', '');
 }
