@@ -95,6 +95,10 @@
                 <span class="fw-bold">create the table</span><br>
                 <div id="laravel-database">php artisan migrate</div>
             </div>
+
+            <button id="btn_make_migrate" type="button" class="btn btn-warning btn-sm">创建数据库</button>
+            <span class="make_migrate_span"></span>
+
             <div class="item laravel-step5">
                 <span class="copyBtn clipboard-icon" data-target="laravel-filament"></span>
                 <span class="fw-bold">create a Filament panel</span><br>
@@ -275,14 +279,16 @@
     import {generate} from "./js/generateField.js";
     import {submit} from "./js/submit.js";
     import {copy} from "./js/copy.js";
-    import {makeMode} from "./js/makeSeries.js";
+    import {makeModel} from "./js/makeModel.js";
     import {editMigration} from "./js/editMigration.js";
+    import {makeMigrate} from "./js/makeMigrate.js";
 
     generate();
     submit();
     copy();
-    makeMode();
+    makeModel();
     editMigration();
+    makeMigrate();
 </script>
 
 
