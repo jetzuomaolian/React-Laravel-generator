@@ -41,19 +41,18 @@
         </div>
         <div class="col bg-info-subtle fw-lighter">
             <div class="fw-bold">【Laravel】</div>
-
             <div class="item laravel-step1">
                 <span class="copyBtn clipboard-icon" data-target="laravel-makeMode"></span> <span class="fw-bold">create a new model</span>
                 <div id="laravel-makeMode">php artisan make:model #ModelName# -m</div>
             </div>
             <div>
-                <button id="btn_make_model" type="button" class="btn btn-warning btn-sm">执行</button>
+                <button id="btn_make_model" type="button" class="btn btn-warning btn-sm">创建模型和迁移文件</button>
                 <span class="make_mode_span"></span>
             </div>
-            
+            <input type="hidden" name="modelFile" id="modelFile" value="">
+            <input type="hidden" name="migrationFile" id="migrationFile" value="">
+
             <div class="splite"></div>
-
-
             <div class="item laravel-step2">
                 <span class="copyBtn clipboard-icon" data-target="laravel-migrate"></span>
                 <span class="fw-bold">edit the migration</span><br>
@@ -70,6 +69,11 @@
                 <br>
                 $table->timestamps(); <br>
             </div>
+            <div>
+                <button id="btn_edit_migration" type="button" class="btn btn-warning btn-sm">修改模型和迁移文件</button>
+                <span class="edit_migration_span"></span>
+            </div>
+
             <div class="item laravel-step3">
                 <span class="copyBtn clipboard-icon" data-target="laravel-modelFillable"></span>
                 <span class="fw-bold">make the model mass assignable</span><br>
@@ -272,10 +276,13 @@
     import {submit} from "./js/submit.js";
     import {copy} from "./js/copy.js";
     import {makeMode} from "./js/makeSeries.js";
+    import {editMigration} from "./js/editMigration.js";
+
     generate();
     submit();
     copy();
     makeMode();
+    editMigration();
 </script>
 
 

@@ -3,8 +3,11 @@ import {showToast} from "./toast.js";
 export function makeMode(){
     const subBtn=document.querySelector('#btn_make_model');
     const resultSpan = document.querySelector('.make_mode_span');
+    const modelFile= document.querySelector('#modelFile');
+    const migrationFile= document.querySelector('#migrationFile');
+
     subBtn.addEventListener('click',()=>{
-        console.log('makeMode() 已执行');
+        //console.log('makeMode() 已执行');
         resultSpan.innerHTML = '<img src="images/loading.webp">正在创建...';
         //resultSpan.style.color = 'green';
 
@@ -35,6 +38,8 @@ export function makeMode(){
                 if(data.success)
                 {
                     showToast('成功',data.model_file+ data.migration_file);
+                    modelFile.value=data.model_file;
+                    migrationFile.value=data.migration_file;
                     resultSpan.textContent = '创建成功！模型文件：' + data.model_file +" 迁移表文件："+ data.migration_file;
                     resultSpan.style.color = 'green';
                 }
