@@ -149,8 +149,10 @@
                 <span class="copyBtn clipboard-icon" data-target="laravel-make-controller"></span>
                 <span class="fw-bold">Create an API controller</span><br>
                 <div id="laravel-make-controller">php artisan make:controller Api/#ModelName#Controller --api</div>
-
             </div>
+            <button id="btn_make_api" type="button" class="btn btn-warning btn-sm">创建api控制器</button>
+            <span class="make_api_span"></span>
+
             <div class="item laravel-step11">
                 ➝文件：\app\Http\Controllers\Api\#ModelName#Controller.php<br><br>
                 use Illuminate\Support\Facades\Storage;<br><br>
@@ -296,6 +298,7 @@
     import {makeFilament} from "./js/makeFilament.js"
     import {editNavigation} from "./js/editNavigation.js";
     import {editFormTable} from "./js/editFormTable.js";
+    import {makeApi} from "./js/makeApi.js";
 
     generate();
     submit();
@@ -306,6 +309,7 @@
     makeFilament();
     editNavigation();
     editFormTable();
+    makeApi();
 </script>
 
 
