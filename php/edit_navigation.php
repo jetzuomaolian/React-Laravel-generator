@@ -18,19 +18,17 @@ $backendPath = $project.$backend;
 require_once $backendPath . '/vendor/autoload.php';
 use Illuminate\Support\Str;
 
-$pluralName=Str::plural($model); // Products
-
-
-exit;
+$modelPluralName=Str::plural($model); // Products
 
 $title=$navigationGroup = getNavigationName($model);
 
-$sourceFIle=$project.$backend.'/app/Filament/Resources/'.$model.'/'.$model.'Resource.php';
+//注意：资源分类里面的模型名称是复数
+$sourceFIle=$project.$backend.'/app/Filament/Resources/'.$modelPluralName.'/'.$model.'Resource.php';
 
 
 if (!file_exists($sourceFIle)){
     $returnCode = 1;
-    $result = $sourceFIle;
+    $result = '文件不存在';
 }
 
 if(!$returnCode){

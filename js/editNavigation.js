@@ -37,8 +37,8 @@ export function editNavigation() {
             .then(data => {
                 console.log(data)
                 if (data.success) {
-                    showToast('成功', '修改标题成功');
-                    resultSpan.textContent = '修改成功:';
+                    showToast('成功', '修改标题成功:'+data.message);
+                    resultSpan.textContent = '修改成功:'+data.message;
                     resultSpan.style.color = 'green';
                 } else {
                     console.log('执行失败！');

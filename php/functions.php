@@ -9,5 +9,5 @@ function getNavigationName($name)
         'Contact' => '联系我们',
     ];
 
-    return $map[$name] ?? '';
+    return $map[$name] ?? '管理';
 }
