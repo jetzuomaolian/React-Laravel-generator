@@ -203,6 +203,10 @@
                 ➝文件：/routes/api.php
                 <div id="laravel-api">Route::get('/#urlName#', [#ModelName#Controller::class, 'index']);</div>
             </div>
+            <button id="btn_make_route" type="button" class="btn btn-warning btn-sm">创建路由</button>
+            <span class="make_route_span"></span>
+
+
             <div class="item laravel-step13">
 
             </div>
@@ -306,6 +310,7 @@
     import {editFormTable} from "./js/editFormTable.js";
     import {makeApi} from "./js/makeApi.js";
     import {editAPi} from "./js/editAPi.js";
+    import {make_route} from "./js/make_route.js";
 
     generate();
     submit();
@@ -318,6 +323,7 @@
     editFormTable();
     makeApi();
     editAPi();
+    make_route();
 </script>
 
 
