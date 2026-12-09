@@ -116,6 +116,15 @@
                 protected static ?string $navigationLabel = 'navigationLabel';
                 </div>
             </div>
+
+            <button id="btn_edit_navigation" type="button" class="btn btn-warning btn-sm">修改面板navigation标题</button>
+            <span class="edit_navigation_span"></span>
+
+
+
+
+
+
             <div class="item laravel-step7">
                 <span class="copyBtn clipboard-icon" data-target="laravel-resource-form"></span>
                 <span class="fw-bold">Edit Form</span><br>
@@ -127,7 +136,6 @@
                     ->disk('public')<br>
                     ->directory('#urlName#')
                 </div>
-
             </div>
 
             <div class="item laravel-step8">
@@ -286,6 +294,7 @@
     import {editMigration} from "./js/editMigration.js";
     import {makeMigrate} from "./js/makeMigrate.js";
     import {makeFilament} from "./js/makeFilament.js"
+    import {editNavigation} from "./js/editNavigation.js";
 
     generate();
     submit();
@@ -294,6 +303,7 @@
     editMigration();
     makeMigrate();
     makeFilament();
+    editNavigation();
 </script>
 
 
