@@ -121,10 +121,6 @@
             <span class="edit_navigation_span"></span>
 
 
-
-
-
-
             <div class="item laravel-step7">
                 <span class="copyBtn clipboard-icon" data-target="laravel-resource-form"></span>
                 <span class="fw-bold">Edit Form</span><br>
@@ -137,6 +133,10 @@
                     ->directory('#urlName#')
                 </div>
             </div>
+
+            <!--修改Form$Table图片属性-->
+            <button id="btn_edit_form_table" type="button" class="btn btn-warning btn-sm">修改Form$Table图片属性</button>
+            <span class="edit_form_table_span"></span>
 
             <div class="item laravel-step8">
                 <span class="copyBtn clipboard-icon" data-target="laravel-resource-table"></span>
@@ -295,6 +295,7 @@
     import {makeMigrate} from "./js/makeMigrate.js";
     import {makeFilament} from "./js/makeFilament.js"
     import {editNavigation} from "./js/editNavigation.js";
+    import {editFormTable} from "./js/editFormTable.js";
 
     generate();
     submit();
@@ -304,6 +305,7 @@
     makeMigrate();
     makeFilament();
     editNavigation();
+    editFormTable();
 </script>
 
 

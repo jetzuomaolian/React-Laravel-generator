@@ -23,7 +23,6 @@ if((!$modelContent)||(!$migrationContent))
 {
     $returnCode=1;
     $result='模型内容为空或者迁移表内容为空';
-
 }
 
 if(!$returnCode){
