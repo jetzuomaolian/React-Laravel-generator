@@ -146,12 +146,16 @@ export function generate(){
     // 页面加载时，自动创建两组
     createGroup('is_active', 'boolean', 'true');
     createGroup('sort_order', 'string', '0');
-    createGroup('icon', 'string', '');
+    createGroup('title', 'string', '');
+    createGroup('desc', 'string', '');
+    createGroup('content', 'string', '');
+    createGroup('image', 'string', '');
+    /*createGroup('icon', 'string', '');
     createGroup('title_cn', 'string', '');
     createGroup('title_en', 'string', '');
     createGroup('desc_cn', 'string', '');
     createGroup('desc_en', 'string', '');
     createGroup('content_cn', 'string', '');
-    createGroup('content_en', 'string', '');
-    createGroup('image', 'string', '');
+    createGroup('content_en', 'string', '');*/
+
 }
