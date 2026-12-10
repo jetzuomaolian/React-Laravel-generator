@@ -40,7 +40,7 @@ export function makeReactApi() {
                     showToast('成功', 'Api文件添加成功');
                     //modelFile.value = data.model_file;
                     //migrationFile.value = data.migration_file;
-                    resultSpan.textContent = '修改成功：'+data.message;
+                    resultSpan.textContent = '成功：'+data.message;
                     resultSpan.style.color = 'green';
                 } else {
                     console.log('执行失败！');
