@@ -203,19 +203,15 @@
                 ➝文件：/routes/api.php
                 <div id="laravel-api">Route::get('/#urlName#', [#ModelName#Controller::class, 'index']);</div>
             </div>
+
             <button id="btn_make_route" type="button" class="btn btn-warning btn-sm">创建路由</button>
             <span class="make_route_span"></span>
-
 
             <div class="item laravel-step13">
 
             </div>
-            <div class="item laravel-step14">
 
-            </div>
-            <div class="item laravel-step15">
 
-            </div>
         </div>
         <div class="col bg-warning-subtle fw-lighter">
             <div class="fw-bold">【React】</div>
@@ -236,6 +232,8 @@
                 </div>
 
             </div>
+            <button id="btn_make_react_type" type="button" class="btn btn-warning btn-sm">创建Type文件</button>
+            <span class="make_react_type_span"></span>
 
             <div class="item React-step2">
                 <span class="copyBtn clipboard-icon" data-target="react-apiName"></span>
@@ -254,6 +252,9 @@
                 </div>
                 <br>
             </div>
+            <button id="btn_make_react_api" type="button" class="btn btn-warning btn-sm">创建Api文件</button>
+            <span class="make_react_api_span"></span>
+
             <div class="item React-step3">
                 <span class="copyBtn clipboard-icon" data-target="react-page"></span>
                 <span class="fw-bold">Import in the Page</span><br>
@@ -311,6 +312,8 @@
     import {makeApi} from "./js/makeApi.js";
     import {editAPi} from "./js/editAPi.js";
     import {make_route} from "./js/make_route.js";
+    import {makeReactType} from "./js/makeReactType.js";
+    import {makeReactApi} from "./js/makeReactApi.js";
 
     generate();
     submit();
@@ -324,6 +327,8 @@
     makeApi();
     editAPi();
     make_route();
+    makeReactType();
+    makeReactApi();
 </script>
 
 

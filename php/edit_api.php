@@ -26,7 +26,7 @@ if (!file_exists($apiFIle)){
         'success' => $returnCode === 0,
         'message' => $result,
     ], JSON_UNESCAPED_UNICODE);
-
+    exit;
 }
 
 if(!$returnCode){
