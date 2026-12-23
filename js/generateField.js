@@ -145,7 +145,7 @@ export function generate(){
 
     // 页面加载时，自动创建两组
     createGroup('is_active', 'boolean', 'true');
-    createGroup('sort_order', 'string', '0');
+    createGroup('sort_order', 'integer', 0);
     createGroup('title', 'string', '');
     createGroup('desc', 'string', '');
     createGroup('content', 'string', '');
